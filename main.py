@@ -34,7 +34,10 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
-    print(f"Entry written: {len(LINE)} chars to {OUTPUT_PATH}")
+    print(
+        f"Entry written: {len(LINE)} chars, "
+        f"{len(LINE.split())} words to {OUTPUT_PATH}"
+    )
 
 
 if __name__ == "__main__":
