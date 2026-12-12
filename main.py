@@ -19,6 +19,8 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def validate(line: str) -> None:
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(f"entry length {len(line)} outside 1-{MAX_CHARS} chars")
     if "\n" in line or "\r" in line:
